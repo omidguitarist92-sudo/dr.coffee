@@ -1,0 +1,243 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+
+export default function RestaurantMenu() {
+  const [expandedCategory, setExpandedCategory] = useState('پیش_غذا');
+
+  const menuData = [
+    {
+      id: 'پیش_غذا',
+      title: 'پیش‌غذاها',
+      icon: '🍟',
+      items: [
+        {
+          name: 'سیب زمینی تنوری',
+          desc: 'دیپ پنیر، بیکن',
+          price: '۱۲۰'
+        },
+        {
+          name: 'سوپ خامه گشنیز',
+          desc: 'سوپ کریمی لذیذ',
+          price: '۹۵'
+        },
+        {
+          name: 'تاکو',
+          desc: 'مرغ، میگو، گوساله',
+          price: '۱۸۰'
+        }
+      ]
+    },
+    {
+      id: 'سالاد',
+      title: 'سالادها',
+      icon: '🥗',
+      items: [
+        {
+          name: 'پنیر و رکولا',
+          desc: 'سالاد تازه و سالم',
+          price: '۱۰۵'
+        },
+        {
+          name: 'سالاد گرین هارت',
+          desc: 'ترکیب سبزه‌های تازه',
+          price: '۱۲۵'
+        },
+        {
+          name: 'سالاد سیب زمینی و انار',
+          desc: 'ترکیب متعادل و خوشمزه',
+          price: '۱۴۰'
+        }
+      ]
+    },
+    {
+      id: 'پلیت',
+      title: 'پلیت‌ها',
+      icon: '🍖',
+      items: [
+        {
+          name: 'شنیسل سوخاری',
+          desc: 'همراه سالاد گرم',
+          price: '۲۲۰'
+        },
+        {
+          name: 'استیک مرغ با سس پرتقال دودی',
+          desc: 'طعم دودی و ترش',
+          price: '۲۵۰'
+        },
+        {
+          name: 'فیله استیک همراه سس قارچ',
+          desc: 'گوشت نرم و طعمی بی‌نظیر',
+          price: '۳۲۰'
+        }
+      ]
+    },
+    {
+      id: 'سوخاری',
+      title: 'سوخاری‌ها',
+      icon: '🍗',
+      items: [
+        {
+          name: 'فیله سوخاری چهار تکه',
+          desc: 'سس: باربیکیو، سیر، قارچ و خامه',
+          price: '۱۸۵'
+        },
+        {
+          name: 'فیله سوخاری دو تکه',
+          desc: 'سس: باربیکیو، سیر، قارچ و خامه',
+          price: '۱۲۰'
+        }
+      ]
+    },
+    {
+      id: 'برگر',
+      title: 'برگرها',
+      icon: '🍔',
+      items: [
+        {
+          name: 'برگر گوساله و گوسفند',
+          desc: 'همراه ترشی پیاز و سیب‌زمینی',
+          price: '۲۰۵'
+        }
+      ]
+    },
+    {
+      id: 'ساندویچ',
+      title: 'ساندویچ‌ها',
+      icon: '🥪',
+      items: [
+        {
+          name: 'ساندویچ مرغ و اسفناج',
+          desc: 'نان چاباتا',
+          price: '۱۲۰'
+        },
+        {
+          name: 'ساندویچ پولدبیف با سس قارچ',
+          desc: 'نان چاباتا',
+          price: '۱۴۰'
+        },
+        {
+          name: 'ساندویچ بوقلمون با سس تاتار',
+          desc: 'نان چاباتا',
+          price: '۱۳۵'
+        }
+      ]
+    },
+    {
+      id: 'پیتزا',
+      title: 'پیتزاها',
+      icon: '🍕',
+      items: [
+        {
+          name: 'پیتزا پولدبیف',
+          desc: 'گوشت و پنیر خوشمزه',
+          price: '۱۸۵'
+        },
+        {
+          name: 'پیتزا چیکن پستو',
+          desc: 'مرغ و سس پستو',
+          price: '۱۹۰'
+        },
+        {
+          name: 'پیتزا فونگتو',
+          desc: 'گوشت چرخ کره طعم‌دار',
+          price: '۱۷۵'
+        },
+        {
+          name: 'پیتزا بیکن (بوقلمون)',
+          desc: 'بیکن و بوقلمون',
+          price: '۲۰۵'
+        }
+      ]
+    }
+  ];
+
+  useEffect(() => {
+    if (expandedCategory) {
+      const element = document.querySelector(`[data-id="${expandedCategory}"]`);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }, 100);
+      }
+    }
+  }, [expandedCategory]);
+
+  const toggleCategory = (id) => {
+    setExpandedCategory(expandedCategory === id ? null : id);
+  };
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-50">
+      {/* هدر */}
+      <div className="bg-gradient-to-r from-red-700 to-red-900 text-white py-12 shadow-lg sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          <h1 className="text-5xl font-bold mb-2">dr. coffee</h1>
+        </div>
+      </div>
+
+      {/* منو */}
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid gap-4">
+          {menuData.map((category) => (
+            <div key={category.id} data-id={category.id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+              {/* هدر دسته */}
+              <button
+                onClick={() => toggleCategory(category.id)}
+                className="w-full px-6 py-5 bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800 transition-all flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{category.icon}</span>
+                  <h2 className="text-2xl font-bold">{category.title}</h2>
+                </div>
+                {expandedCategory === category.id ? (
+                  <ChevronUp size={28} />
+                ) : (
+                  <ChevronDown size={28} />
+                )}
+              </button>
+
+              {/* آیتم‌های دسته */}
+              {expandedCategory === category.id && (
+                <div className="divide-y">
+                  {category.items.map((item, idx) => (
+                    <div key={idx} className="p-6 hover:bg-amber-50 transition-colors">
+                      <div className="flex gap-6 items-start">
+                        {/* عکس */}
+                        <div className="flex-shrink-0">
+                          <img
+                            src={`https://images.unsplash.com/photo-${1546069901 + idx}?w=150&h=120&fit=crop`}
+                            alt={item.name}
+                            onError={(e) => {
+                              e.target.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150&h=120&fit=crop';
+                            }}
+                            className="w-32 h-24 rounded-lg object-cover shadow-md"
+                          />
+                        </div>
+
+                        {/* متن */}
+                        <div className="flex-grow">
+                          <h3 className="text-xl font-bold text-gray-800 mb-2">{item.name}</h3>
+                          <p className="text-gray-600 mb-3">{item.desc}</p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-2xl font-bold text-red-700">
+                              {item.price} هزار تومان
+                            </span>
+                            <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                              افزودن
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+
+    </div>
+  );
+}
